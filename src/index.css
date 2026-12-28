@@ -1,0 +1,220 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+:root {
+  color-scheme: light;
+  --canvas: #faf8f4;
+  --well: #f3efe6;
+  --paper: #ffffff;
+  --line: #e6e0d5;
+  --line-strong: #d6cec0;
+  --ink: #1e1c19;
+  --ink-2: #6b655c;
+  --ink-3: #9a9388;
+  --sage: #2b593f;
+  --sage-hover: #224732;
+  --sage-tint: #edf3ef;
+  --sage-text: #2b593f;
+  --on-sage: #ffffff;
+  --terracotta: #c45d3b;
+  --terracotta-text: #a94c2d;
+  --terracotta-tint: #fbf0ec;
+  --ochre: #c88a24;
+  --ochre-text: #8a5d12;
+  --ochre-tint: #fbf5e8;
+  --scrim: rgb(30 28 25 / 0.32);
+  --shadow-pop: 0 1px 2px rgb(30 28 25 / 0.05), 0 8px 24px -6px rgb(30 28 25 / 0.14);
+  --shadow-sheet: 0 0 48px -8px rgb(30 28 25 / 0.2);
+
+  --aisle-produce: #6f8f6b;
+  --aisle-bakery: #c79a4b;
+  --aisle-meat: #b5614a;
+  --aisle-dairy: #7b8a99;
+  --aisle-deli: #a9743e;
+  --aisle-pantry: #8a8145;
+  --aisle-frozen: #7fa39b;
+  --aisle-beverages: #7d6078;
+  --aisle-snacks: #c17f62;
+  --aisle-household: #5f7252;
+  --aisle-personal: #7a6552;
+  --aisle-other: #a39c91;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --canvas: #171513;
+  --well: #1f1c19;
+  --paper: #26231f;
+  --line: #36312b;
+  --line-strong: #4a443c;
+  --ink: #f4f0e8;
+  --ink-2: #ada599;
+  --ink-3: #7c756b;
+  --sage: #5e9c77;
+  --sage-hover: #6fb089;
+  --sage-tint: #213329;
+  --sage-text: #7dba95;
+  --on-sage: #12100e;
+  --terracotta: #df7b5a;
+  --terracotta-text: #e58d6f;
+  --terracotta-tint: #38241d;
+  --ochre: #dfa544;
+  --ochre-text: #dfa544;
+  --ochre-tint: #352a17;
+  --scrim: rgb(10 9 8 / 0.6);
+  --shadow-pop: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -6px rgb(0 0 0 / 0.5);
+  --shadow-sheet: 0 0 48px -8px rgb(0 0 0 / 0.6);
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-well: var(--well);
+  --color-paper: var(--paper);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-sage: var(--sage);
+  --color-sage-hover: var(--sage-hover);
+  --color-sage-tint: var(--sage-tint);
+  --color-sage-text: var(--sage-text);
+  --color-on-sage: var(--on-sage);
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-text: var(--terracotta-text);
+  --color-terracotta-tint: var(--terracotta-tint);
+  --color-ochre: var(--ochre);
+  --color-ochre-text: var(--ochre-text);
+  --color-ochre-tint: var(--ochre-tint);
+  --shadow-pop: var(--shadow-pop);
+  --shadow-sheet: var(--shadow-sheet);
+  --font-serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --ease-calm: cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background: var(--canvas);
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+  h1, h2, h3 { text-wrap: balance; }
+  .font-serif { font-optical-sizing: auto; }
+  button, select, [role='button'], label { cursor: pointer; }
+  button:disabled { cursor: default; }
+  button, a, label { touch-action: manipulation; }
+  :focus-visible { outline: 2px solid var(--sage); outline-offset: 2px; }
+  ::selection { background: color-mix(in srgb, var(--sage) 22%, transparent); }
+  input::placeholder, textarea::placeholder { color: var(--ink-3); opacity: 1; }
+  input[type='number'] { appearance: textfield; }
+  input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { appearance: none; margin: 0; }
+}
+
+@layer components {
+  /* Buttons */
+  .btn {
+    @apply inline-flex h-11 items-center justify-center gap-2 rounded-[10px] px-4 text-[14px] font-semibold whitespace-nowrap transition-colors duration-150 select-none lg:h-10;
+  }
+  .btn:disabled { @apply opacity-45; }
+  .btn-primary { @apply bg-sage text-on-sage enabled:hover:bg-sage-hover enabled:active:bg-sage-hover; }
+  .btn-plain { @apply border border-line-strong bg-paper text-ink enabled:hover:bg-well enabled:active:bg-well; }
+  .btn-quiet { @apply text-ink-2 enabled:hover:bg-well enabled:hover:text-ink enabled:active:bg-well; }
+  .btn-danger { @apply text-terracotta-text enabled:hover:bg-terracotta-tint enabled:active:bg-terracotta-tint; }
+  .icon-btn {
+    @apply inline-flex size-11 shrink-0 items-center justify-center rounded-[10px] text-ink-2 transition-colors duration-150 enabled:hover:bg-well enabled:hover:text-ink lg:size-10;
+  }
+  .icon-btn:disabled { @apply opacity-30; }
+
+  /* Fields. 16px on phones stops iOS zooming in on focus. */
+  .field {
+    @apply h-11 w-full min-w-0 rounded-[10px] border border-line-strong bg-paper px-3 text-[16px] text-ink transition-colors lg:h-10 lg:text-[15px];
+  }
+  textarea.field { @apply h-auto lg:h-auto py-2.5 leading-normal; }
+  .field:focus { outline: none; border-color: var(--sage); box-shadow: 0 0 0 1px var(--sage); }
+  select.field {
+    appearance: none;
+    padding-right: 34px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%238a8378' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 11px center;
+  }
+
+  /* The checkbox: ring, fill, then the tick is drawn. */
+  .tick {
+    @apply inline-flex shrink-0 items-center justify-center rounded-full border-[1.5px] border-line-strong bg-paper;
+    transition: background-color 180ms var(--ease-calm), border-color 180ms var(--ease-calm), transform 180ms var(--ease-calm);
+  }
+  .tick path {
+    stroke: var(--on-sage);
+    stroke-dasharray: 16;
+    stroke-dashoffset: 16;
+    transition: stroke-dashoffset 220ms var(--ease-calm);
+  }
+  .tick[data-on='true'] { background: var(--sage); border-color: var(--sage); }
+  .tick[data-on='true'] path { stroke-dashoffset: 0; transition-delay: 80ms; }
+  @media (hover: hover) {
+    button:hover > .tick[data-on='false'], label:hover > .tick[data-on='false'] { border-color: var(--sage); }
+  }
+  button:active > .tick, label:active > .tick { transform: scale(0.92); }
+
+  /* Strikethrough that is drawn across the name, line by line. */
+  .strike {
+    background: linear-gradient(currentColor, currentColor) no-repeat 0 58% / 0% 1.2px;
+    transition: background-size 260ms var(--ease-calm) 100ms, color 260ms;
+  }
+  .strike[data-on='true'] { background-size: 100% 1.2px; color: var(--ink-2); }
+
+  /* A checked row holds for a moment, then folds away. */
+  .row-fold { display: grid; grid-template-rows: 1fr; }
+  .row-fold > * { min-height: 0; min-width: 0; }
+  .row-fold[data-leaving='true'] > * { overflow-y: clip; }
+  .row-fold[data-leaving='true'] { animation: fold 220ms var(--ease-calm) 400ms forwards; }
+  .row-flash { animation: flash 1600ms ease-out; }
+
+  .tab-pane { animation: rise 200ms var(--ease-calm); }
+  .scrim { background: var(--scrim); animation: fade 180ms ease-out; }
+  .sheet-side { animation: from-right 260ms var(--ease-calm); }
+  .sheet-bottom { animation: from-bottom 280ms var(--ease-calm); }
+  .sheet-center { animation: settle-in 200ms var(--ease-calm); }
+  [data-closing='true'] > .scrim { animation: fade 160ms ease-in reverse forwards; }
+  [data-closing='true'] > .sheet-side { animation: from-right 170ms ease-in reverse forwards; }
+  [data-closing='true'] > .sheet-bottom { animation: from-bottom 170ms ease-in reverse forwards; }
+  [data-closing='true'] > .sheet-center { animation: settle-in 140ms ease-in reverse forwards; }
+  .no-bar { scrollbar-width: none; }
+  .no-bar::-webkit-scrollbar { display: none; }
+}
+
+@keyframes fold { to { grid-template-rows: 0fr; opacity: 0; } }
+@keyframes flash { 0%, 35% { background-color: var(--sage-tint); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(4px); } }
+@keyframes from-right { from { transform: translateX(100%); } }
+@keyframes from-bottom { from { transform: translateY(100%); } }
+@keyframes settle-in { from { opacity: 0; transform: translateY(8px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; transition-delay: 0ms !important; }
+}
+
+/* Paper: the app disappears and a plain checklist takes its place. */
+.print-only { display: none; }
+@media print {
+  @page { margin: 16mm 14mm; }
+  :root, :root[data-theme='dark'] { color-scheme: light; --canvas: #fff; --ink: #000; --ink-2: #444; --line: #bbb; }
+  html, body { background: #fff; color: #000; }
+  .screen-only { display: none !important; }
+  .print-only { display: block; }
+}
